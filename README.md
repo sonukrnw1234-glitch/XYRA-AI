@@ -1,71 +1,140 @@
 # ⚡ XYRA AI – Intelligent AI Assistant
 
-XYRA AI is an intelligent AI-powered chatbot built using **Python, Streamlit, LangChain, and Groq**. It combines LLMs, Retrieval-Augmented Generation (RAG), AI agents, and Google Search to provide intelligent and context-aware responses.
+**An AI-powered conversational assistant combining Large Language Models (LLMs), Retrieval-Augmented Generation (RAG), AI agents, and web search.**
 
-## 🚀 Features
+XYRA AI is an intelligent chatbot built using Python, Streamlit, LangChain, LangGraph, and Groq. It allows users to interact with AI, upload and query PDF documents, retrieve relevant information through semantic search, and access real-time information using Google Search.
 
-- **AI Chatbot:** Powered by Groq's GPT-OSS-20B model.
-- **PDF Question Answering:** Upload PDFs and ask questions about their contents.
-- **RAG Pipeline:** Retrieves relevant document information using semantic search.
-- **Vector Database:** Uses ChromaDB for storing and retrieving document embeddings.
-- **AI Agents:** Uses LangChain agents for intelligent tool selection.
-- **Google Search:** Retrieves current information using Serper API.
-- **Conversation Memory:** Maintains conversational context using LangGraph.
-- **Multi-Chat Support:** Create, switch, and delete conversations.
-- **PDF Management:** Upload, search, and delete personal documents.
+The application combines document-based question answering, conversational memory, and intelligent tool selection to provide context-aware responses through an interactive chat interface.
+
+## ✨ Features
+
+- **AI-Powered Chatbot:** Generate intelligent responses using Groq's GPT-OSS-20B model.
+- **PDF Question Answering:** Upload PDF documents and ask questions about their contents.
+- **Retrieval-Augmented Generation (RAG):** Retrieve relevant document chunks using semantic similarity search.
+- **Vector Database:** Store and retrieve document embeddings using ChromaDB.
+- **AI Agents:** Use LangChain agents to intelligently select and execute available tools.
+- **Web Search Integration:** Retrieve up-to-date information using Google Search through Serper API.
+- **Conversational Memory:** Maintain conversation context using LangGraph checkpointing.
+- **Multi-Chat Support:** Create, switch between, and delete multiple conversations.
+- **Document Management:** Upload, search, and manage personal PDF documents.
 - **Chat Export:** Export conversations as Markdown files.
-- **Password Protection:** Secure application access.
+- **Password Protection:** Restrict access to the application using password authentication.
 
 ## 🛠️ Tech Stack
 
 | Technology | Purpose |
 |---|---|
-| Python | Core language |
-| Streamlit | User interface |
-| LangChain | LLM and agent integration |
-| LangGraph | Conversation checkpointing |
-| Groq | LLM inference |
-| GPT-OSS-20B | Language model |
-| Hugging Face | Text embeddings |
-| ChromaDB | Vector database |
-| PyPDF | PDF extraction |
-| Google Serper | Web search |
+| Python | Core programming language |
+| Streamlit | Interactive web interface |
+| LangChain | LLM integration and agent development |
+| LangGraph | Conversation memory and checkpointing |
+| Groq | Fast LLM inference |
+| GPT-OSS-20B | Large Language Model |
+| Hugging Face | Text embedding generation |
+| Sentence Transformers | Semantic text embeddings |
+| ChromaDB | Vector storage and similarity search |
+| PyPDF / PyPDFLoader | PDF text extraction |
+| Google Serper API | Web search integration |
 
-## 🧠 RAG Workflow
+## 🧠 How RAG Works in XYRA AI
 
-1. Upload PDF documents.
-2. Extract text using PyPDFLoader.
-3. Split text into smaller chunks.
-4. Generate embeddings using Hugging Face.
-5. Store embeddings in ChromaDB.
-6. Retrieve relevant chunks using semantic search.
-7. Generate context-aware answers using the Groq LLM.
+XYRA AI uses Retrieval-Augmented Generation to answer questions using information from uploaded PDF documents.
 
-## ⚙️ Installation
+**RAG Pipeline:**
 
-**1. Clone the repository**
+1. **Document Upload:** Users upload PDF documents.
+2. **Text Extraction:** Extract text using PyPDFLoader.
+3. **Text Chunking:** Divide extracted text into smaller, manageable chunks.
+4. **Embedding Generation:** Convert text chunks into numerical vectors using Hugging Face embeddings.
+5. **Vector Storage:** Store embeddings in ChromaDB.
+6. **Semantic Retrieval:** Find relevant document chunks based on the user's question.
+7. **Answer Generation:** Provide retrieved context to the Groq LLM to generate relevant answers.
+
+## 🔄 Application Workflow
+
+```text
+             User
+               |
+               v
+       Streamlit Interface
+               |
+               v
+        LangChain Agent
+               |
+        +------+------+
+        |             |
+        v             v
+   PDF Search      Google Search
+        |             |
+        v             v
+     ChromaDB      Serper API
+        |             |
+        +------+------+
+               |
+               v
+          Groq LLM
+               |
+               v
+       Context-Aware Answer
+               |
+               v
+        Chat Interface
+```
+
+## 📂 Project Structure
+
+```text
+XYRA-AI/
+│
+├── app/
+│   ├── xyraai.py     # Main Streamlit application
+│   ├── documents.json      # Document metadata
+│   └── chroma_db/          # Persistent ChromaDB storage
+│
+├── requirements.txt        # Python dependencies
+├── .gitignore              # Git ignored files
+├── README.md               # Project documentation
+└── .env                    # Environment variables (not committed)
+```
+
+**Note:** The ChromaDB directory is generated and maintained by the application. It is excluded from Git when configured in `.gitignore`.
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/XYRA-AI.git
+git clone https://github.com/sonukrnw1234-glitch/XYRA-AI.git
 cd XYRA-AI
 ```
 
-**2. Create a virtual environment**
+### 2. Create a Virtual Environment
 
 ```bash
 python3 -m venv env
+```
+
+Activate it:
+
+**macOS / Linux**
+```bash
 source env/bin/activate
 ```
 
-**3. Install dependencies**
+**Windows**
+```bash
+env\Scripts\activate
+```
+
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-**4. Configure environment variables**
+### 4. Configure Environment Variables
 
-Create a `.env` file:
+Create a `.env` file in the project root directory:
 
 ```env
 APP_PASSWORD=your_secure_password
@@ -73,54 +142,55 @@ GROQ_API_KEY=your_groq_api_key
 SERPER_API_KEY=your_serper_api_key
 ```
 
-Get your API keys:
+Obtain your API keys:
 
-- Groq: https://console.groq.com/keys
-- Serper: https://serper.dev/
+- Groq API: https://console.groq.com/keys
+- Serper API: https://serper.dev/
 
-**5. Run the application**
+**Important:** Never upload your `.env` file or API keys to GitHub.
+
+### 5. Run the Application
+
+From the project root directory:
 
 ```bash
-streamlit run app.py
+streamlit run app/xyraAi.py
 ```
 
-Open `http://localhost:8501` in your browser.
-
-## 📂 Project Structure
+Open the following URL in your browser:
 
 ```text
-XYRA-AI/
-│
-├── app.py
-├── requirements.txt
-├── .env
-├── .gitignore
-│
-├── doc_files/
-├── chroma_db/
-└── documents.json
+http://localhost:8501
 ```
 
-## 🔮 Future Improvements
+## 🔐 Security
 
-- Persistent conversation storage.
-- Streaming AI responses.
-- Support for multiple document formats.
-- PDF source citations.
-- OCR for scanned documents.
+- Password-protected application access.
+- API credentials managed through environment variables.
+- Sensitive configuration files excluded using `.gitignore`.
+- API keys should be configured securely when deploying the application.
+
+## 🚀 Future Improvements
+
+- Persistent conversation storage across application restarts.
+- Streaming AI responses for improved user experience.
+- Support for additional document formats.
+- Source citations and page references in PDF answers.
+- OCR support for scanned documents.
 - Advanced RAG with reranking.
 - Docker-based deployment.
+- Improved authentication and user management.
 
 ## 👨‍💻 Author
 
 **Sonu Kumar**
 
-B.Tech – Computer Science and Engineering
-
+B.Tech – Computer Science and Engineering  
 National Institute of Technology Silchar
 
-GitHub: https://github.com/YOUR_USERNAME
+- GitHub: https://github.com/sonukrnw1234-glitch
+- Project Repository: https://github.com/sonukrnw1234-glitch/XYRA-AI
 
 ---
 
-⭐ If you like this project, consider giving it a star!
+⭐ If you find XYRA AI useful, consider giving this repository a star!
