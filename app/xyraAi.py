@@ -12,6 +12,7 @@ import streamlit as st
 from dotenv import load_dotenv
 
 from langchain_groq import ChatGroq
+ 
 from langchain.agents import create_agent
 from langchain.tools import tool
 from langchain_community.utilities import GoogleSerperAPIWrapper
@@ -29,7 +30,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 # ==========================================================
 
 st.set_page_config(
-    page_title="QuickAnswer AI",
+    page_title="XYRA AI",
     page_icon="⚡",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -45,6 +46,7 @@ load_dotenv()
 APP_PASSWORD = os.getenv("APP_PASSWORD")
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 SERPER_API_KEY = os.getenv("SERPER_API_KEY")
+ 
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -76,7 +78,7 @@ if not st.session_state.authenticated:
 
     st.markdown("""
         <div style="text-align:center; padding-top:100px;">
-            <h1>⚡ QuickAnswer AI</h1>
+            <h1>⚡ XYRA AI</h1>
             <p style="color:gray;">Your intelligent AI assistant</p>
         </div>
     """, unsafe_allow_html=True)
@@ -1052,7 +1054,7 @@ def delete_current_chat():
 with st.sidebar:
 
     st.markdown(
-        '<div class="brand">⚡ QuickAnswer <span>AI</span></div>',
+        '<div class="brand">⚡ XYRA  <span>AI</span></div>',
         unsafe_allow_html=True
     )
 
@@ -1380,7 +1382,7 @@ for msg in messages:
 # ==========================================================
 
 question = st.chat_input(
-    "Message QuickAnswer AI..."
+    "Message XYRA AI..."
 )
 
 
